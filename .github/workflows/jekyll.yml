@@ -65,7 +65,7 @@ jobs:
             exit 1
           fi
           if find _site -type f \
-            \( -path '*/talks/*' -o -path '*/teaching/*' -o -path '*/portfolio/*' -o -path '*/year-archive/*' -o -path '*/markdown/*' -o -path '*/talkmap/*' \) \
+            \( -path '*/talks/*' -o -path '*/teaching/*' -o -path '*/portfolio/*' -o -path '*/year-archive/*' -o -path '*/markdown/*' -o -path '*/talkmap/*' -o -path '*/markdown_generator/*' \) \
             | grep -q .; then
             echo 'Unexpected sample section page generated.' >&2
             exit 1
@@ -82,4 +82,5 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v5

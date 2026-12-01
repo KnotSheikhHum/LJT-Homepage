@@ -82,7 +82,6 @@ analytics:
 include:
   - .htaccess
   - _pages
-  - files
 exclude:
   - "*.sublime-project"
   - "*.sublime-workspace"
@@ -95,6 +94,8 @@ exclude:
   - _talks
   - _teaching
   - _portfolio
+  - files
+  - markdown_generator
   - _pages/talks.html
   - _pages/teaching.html
   - _pages/portfolio.html
