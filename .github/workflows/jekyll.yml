@@ -57,12 +57,15 @@ jobs:
             grep -Fq "$term" _site/index.html
             grep -Fq "$term" _site/publications/index.html || test "$term" = 'Shanghai Jiao Tong University' || test "$term" = 'MINIMAX' || test "$term" = 'jliugi@connect.ust.hk'
           done
-          if grep -R -E -q 'Paper Title Number|Your Sidebar Name|Red Brick University|GitHub Journal of Bugs|Talk 1|Teaching experience 1' _site; then
-            echo 'Sample template content remains in generated site.' >&2
+          matches="$(grep -R -l -E 'Paper Title Number|Your Sidebar Name|Red Brick University|GitHub Journal of Bugs|Talk 1|Teaching experience 1' _site || true)"
+          if [ -n "$matches" ]; then
+            echo 'Sample template content remains in generated site:'
+            echo "$matches"
+            echo "$matches" | xargs -r grep -n -E 'Paper Title Number|Your Sidebar Name|Red Brick University|GitHub Journal of Bugs|Talk 1|Teaching experience 1' | head -80
             exit 1
           fi
           if find _site -type f \
-            \( -path '*/talks/*' -o -path '*/teaching/*' -o -path '*/portfolio/*' -o -path '*/year-archive/*' -o -path '*/markdown/*' \) \
+            \( -path '*/talks/*' -o -path '*/teaching/*' -o -path '*/portfolio/*' -o -path '*/year-archive/*' -o -path '*/markdown/*' -o -path '*/talkmap/*' \) \
             | grep -q .; then
             echo 'Unexpected sample section page generated.' >&2
             exit 1

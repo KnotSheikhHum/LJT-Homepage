@@ -102,6 +102,12 @@ exclude:
   - _pages/markdown.md
   - _pages/non-menu-page.md
   - _pages/archive-layout-with-content.md
+  - _pages/talkmap.html
+  - README.md
+  - talkmap
+  - talkmap.ipynb
+  - talkmap_out.ipynb
+  - talkmap.py
   - assets/js/_main.js
   - assets/js/plugins
   - assets/js/vendor
